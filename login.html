@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Portal | Royal Violet Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --rv-violet: #6d28d9;
+            --rv-bg: #f8fafc;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--rv-bg);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Subtle Abstract Background */
+        .bg-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 2px 2px, rgba(109, 40, 217, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 50px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-box {
+            width: 64px;
+            height: 64px;
+            background: #f5f3ff;
+            border-radius: 20px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-box img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .login-card h1 {
+            color: #0f172a;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-family: 'Outfit';
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .login-card p {
+            color: #64748b;
+            font-size: 1rem;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            color: #475569;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-input {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px 20px;
+            color: #1e293b;
+            font-size: 1rem;
+            transition: 0.3s;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            background: white;
+            border-color: var(--rv-violet);
+            box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.1);
+        }
+
+        .btn-rv-login {
+            width: 100%;
+            background: var(--rv-violet);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Outfit';
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 10px 15px -3px rgba(109, 40, 217, 0.3);
+        }
+
+        .btn-rv-login:hover {
+            background: #5b21b6;
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(109, 40, 217, 0.4);
+        }
+
+        .form-error {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fee2e2;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .hidden { display: none !important; }
+
+        .footer-note {
+            margin-top: 30px;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <div class="login-card">
+        <div class="logo-box">
+            <img src="C:/Users/User/.gemini/antigravity/brain/b5568883-b30a-4387-b3ff-cb0db86a80f6/media__1772975475675.png" alt="Logo">
+        </div>
+        <h1>Master Portal</h1>
+        <p>Organization Authentication System</p>
+
+        <div id="error-msg" class="form-error hidden">
+            <i class="fas fa-exclamation-circle"></i>
+            <span></span>
+        </div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label>Admin Email</label>
+                <input type="email" id="email" class="form-input" required placeholder="ceo@lrnit.com">
+            </div>
+            <div class="form-group">
+                <label>Access Key</label>
+                <input type="password" id="password" class="form-input" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-rv-login" id="login-btn">Secure Login</button>
+        </form>
+
+        <div class="footer-note">
+            <i class="fas fa-lock"></i> AES-256 Encrypted Connection
+        </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

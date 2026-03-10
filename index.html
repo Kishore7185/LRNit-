@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LRNit | Learn-Build-Lead</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header" id="navbar">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-icon"><img src="C:/Users/User/.gemini/antigravity/brain/b5568883-b30a-4387-b3ff-cb0db86a80f6/media__1772975475675.png" alt="LRNit Logo"></span>
+                <span class="logo-text">LRNit</span>
+            </a>
+            
+            <nav class="primary-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="achievements.html">Achievements</a></li>
+                    <li><a href="recruit.html">Recruitment</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <a href="recruit.html" class="btn btn-primary">Join Now</a>
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-section">
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="badge fade-in-up">Welcome to LRNit</span>
+                <h1 class="hero-title fade-in-up delay-1">Learn-<span class="highlight">Build</span>-Lead</h1>
+                <p class="hero-description fade-in-up delay-2">We are a premier organization dedicated to bridging the gap between technical excellence and essential soft skills. Join us to build your future.</p>
+                
+                <div class="hero-cta-group fade-in-up delay-3">
+                    <a href="recruit.html" class="btn btn-primary btn-lg">Apply here to work with us</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual fade-in-reveal delay-2">
+                <div class="hero-image-inner" style="position: relative; display: flex; justify-content: flex-end; align-items: center; min-height: 500px;">
+                    <!-- The main image is shrunk to 80% to allow space for the floating cards -->
+                    <img src="C:/Users/User/.gemini/antigravity/brain/b5568883-b30a-4387-b3ff-cb0db86a80f6/hero_option_1_1772919784995.png" id="hero-main-img" alt="LRNit Glowing Technology Network" style="width: 80%; border-radius: 20px; box-shadow: var(--shadow-xl), var(--shadow-glow); border: 1px solid rgba(255,255,255,0.4); z-index: 1; position: relative;">
+                    
+                    <!-- Floating Widget 1: Active Community -->
+                    <div class="glass-float-widget" style="position: absolute; bottom: 40px; left: 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 16px 24px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.6); display: flex; align-items: center; gap: 16px; z-index: 2; animation: float 6s ease-in-out infinite;">
+                        <div style="background: var(--color-primary-100); color: var(--color-primary-600); width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 800; color: var(--color-primary-900); font-size: 1.1rem; font-family: var(--font-heading);">50+</div>
+                            <div style="font-size: 0.85rem; color: var(--color-gray-600); font-weight: 500;">Active Members</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Widget 2: Applications Open -->
+                    <div class="glass-float-widget" style="position: absolute; top: 40px; right: -20px; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 16px 24px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.6); display: flex; align-items: center; gap: 16px; z-index: 2; animation: float 7s ease-in-out infinite reverse;">
+                        <div style="background: #ecfdf5; color: #10b981; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 800; color: var(--color-primary-900); font-size: 1.1rem; font-family: var(--font-heading);">Recruiting</div>
+                            <div style="font-size: 0.85rem; color: var(--color-gray-600); font-weight: 500;">Applications Open</div>
+                        </div>
+                    </div>
+
+                    <!-- Decorative floating elements -->
+                    <div class="floating-element el-1" style="z-index: 0; left: 10%; top: -10%;"><i class="fa-brands fa-react"></i></div>
+                    <div class="floating-element el-2" style="z-index: 0; right: 80%; bottom: -5%;"><i class="fa-solid fa-lightbulb"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Do / Value Proposition -->
+    <section class="section bg-gray-light">
+        <div class="container">
+            <div class="section-heading reveal">
+                <h2>Why Choose <span class="highlight">LRNit?</span></h2>
+                <p>We provide the resources, network, and guidance to transform ambitious students into industry leaders.</p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="feature-card reveal delay-1">
+                    <div class="feature-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>Hands-On Experience</h3>
+                    <p>Stop relying on theory. Work on real-world projects, build tangible applications, and learn by doing within your specialized domain.</p>
+                </div>
+                
+                <div class="feature-card reveal delay-2">
+                    <div class="feature-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h3>Professional Network</h3>
+                    <p>Connect with like-minded peers, interact with corporate sponsors, and build a network that will support your career long after graduation.</p>
+                </div>
+                
+                <div class="feature-card reveal delay-3">
+                    <div class="feature-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <h3>Leadership Growth</h3>
+                    <p>Take charge of massive events like Campus Rush. Learn how to manage teams, negotiate with vendors, and lead under pressure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Metrics Section -->
+    <section class="section text-white" style="background: var(--brand-violet); position: relative; overflow: hidden;">
+        <div class="hero-shapes" style="opacity: 0.2;">
+            <div class="shape shape-1" style="background: white;"></div>
+            <div class="shape shape-3" style="background: var(--color-primary-300);"></div>
+        </div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="section-heading reveal">
+                <h2 style="color: white;">Our Impact By The <span style="color: var(--color-primary-200);">Numbers</span></h2>
+                <p style="color: var(--color-primary-100);">Metrics that prove our dedication to excellence.</p>
+            </div>
+            
+            <div class="grid-3 text-center" style="gap: 40px;">
+                <div class="metric-card reveal delay-1">
+                    <div style="font-size: 3.5rem; font-weight: 800; font-family: var(--font-heading); margin-bottom: 10px;" id="home-stat-events">50+</div>
+                    <div style="font-size: 1.1rem; color: var(--color-primary-100); font-weight: 500;">Successful Events</div>
+                </div>
+                <div class="metric-card reveal delay-2">
+                    <div style="font-size: 3.5rem; font-weight: 800; font-family: var(--font-heading); margin-bottom: 10px;" id="home-stat-attendees">15,000+</div>
+                    <div style="font-size: 1.1rem; color: var(--color-primary-100); font-weight: 500;">Student Attendees</div>
+                </div>
+                <div class="metric-card reveal delay-3">
+                    <div style="font-size: 3.5rem; font-weight: 800; font-family: var(--font-heading); margin-bottom: 10px;" id="home-stat-members">200+</div>
+                    <div style="font-size: 1.1rem; color: var(--color-primary-100); font-weight: 500;">Organization Members</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="section">
+        <div class="container">
+            <div class="section-heading reveal">
+                <h2>Explore the <span class="highlight">Organization</span></h2>
+                <p>Discover our specialized teams, dive into our past achievements, or take the first step in joining us.</p>
+            </div>
+            
+            <div class="grid-3">
+                <a href="about.html" class="feature-card reveal delay-1">
+                    <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
+                    <h3>Meet the Team</h3>
+                    <p>From our CEO and COO to Technical, Media, and Marketing teams—see who makes the magic happen behind the scenes.</p>
+                </a>
+                
+                <a href="achievements.html" class="feature-card reveal delay-2">
+                    <div class="feature-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <h3>Our Legacy</h3>
+                    <p>Explore our flagship event "Campus Rush" and the personal winning records of our extraordinary members.</p>
+                </a>
+                
+                <a href="recruit.html" class="feature-card reveal delay-3">
+                    <div class="feature-icon"><i class="fa-solid fa-rocket"></i></div>
+                    <h3>Join the Movement</h3>
+                    <p>Ready to make an impact? Applications are now open for new recruits across all domains.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand-logo">
+                        <span class="logo-icon"><img src="C:/Users/User/.gemini/antigravity/brain/b5568883-b30a-4387-b3ff-cb0db86a80f6/media__1772975475675.png" alt="LRNit Logo"></span>
+                        <span class="logo-text">LRNit</span>
+                    </a>
+                    <p>Learn-Build-Lead</p>
+                    <div class="contact-info" style="margin-top: 1rem;">
+                        <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-envelope" style="color: var(--color-primary-600); width: 20px;"></i> <a href="mailto:contact.lrnit@gmail.com" class="footer-link" style="margin-top: 0; display: inline;">contact.lrnit@gmail.com</a></p>
+                        <p><i class="fa-solid fa-phone" style="color: var(--color-primary-600); width: 20px;"></i> <a href="tel:8190022020" class="footer-link" style="margin-top: 0; display: inline;">+91 8190022020</a></p>
+                    </div>
+                </div>
+                <div class="footer-navs">
+                    <div class="footer-col">
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="events.html">Events</a></li>
+                            <li><a href="achievements.html">Achievements</a></li>
+                            <li><a href="recruit.html">Recruitment</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Social</h4>
+                        <ul>
+                            <li><a href="#">Instagram</a></li>
+                            <li><a href="#">LinkedIn</a></li>
+                            <li><a href="#">Twitter</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LRNit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="supabase-config.js"></script>
+    <script src="theme-engine.js"></script>
+    <script src="home-linkage.js"></script>
+    <script src="fullscreen-engine.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

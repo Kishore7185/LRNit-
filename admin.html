@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Command | Royal Hybrid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root { --sidebar-width: 280px; }
+        body { background-color: var(--color-bg); color: var(--color-text-main); font-family: 'Inter', sans-serif; }
+        .admin-layout { display: grid; grid-template-columns: var(--sidebar-width) 1fr; min-height: 100vh; }
+        
+        .rv-sidebar { background: var(--color-surface); border-right: 1px solid var(--color-border); padding: 40px 24px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
+        .rv-nav-link { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-radius: 12px; color: var(--color-text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: 0.3s; margin-bottom: 4px; border: 1px solid transparent; }
+        .rv-nav-link:hover { background: var(--color-bg); color: var(--brand-violet); }
+        .rv-nav-link.active { background: #f5f3ff; color: var(--brand-violet); border-color: rgba(109, 40, 217, 0.15); font-weight: 600; }
+        .dark-theme .rv-nav-link.active { background: rgba(109, 40, 217, 0.1); border-color: rgba(109, 40, 217, 0.3); color: white; }
+
+        .status-badge { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+        .status-online { background: #10b981; box-shadow: 0 0 10px #10b981; }
+        .status-offline { background: #ef4444; }
+
+        .main-content { padding: 40px 60px; max-width: 1400px; }
+        .rv-stat-card { background: var(--color-surface); padding: 30px; border-radius: 24px; border: 1px solid var(--color-border); box-shadow: var(--shadow-premium); transition: 0.3s; }
+        
+        /* Form Inputs Hybrid */
+        .form-input { width: 100%; padding: 14px 20px; border-radius: 12px; border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text-main); font-size: 1rem; transition: 0.3s; }
+        .form-input:focus { border-color: var(--brand-violet); background: var(--color-surface); outline: none; box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.1); }
+    </style>
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <aside class="rv-sidebar">
+            <div class="sidebar-brand" style="margin-bottom: 40px;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                    <img src="C:/Users/User/.gemini/antigravity/brain/b5568883-b30a-4387-b3ff-cb0db86a80f6/media__1772975475675.png" alt="Logo" style="width: 34px;">
+                    <span style="font-weight: 800; font-family: 'Outfit'; font-size: 1.4rem;">LRNit <span style="font-size: 0.6rem; color: var(--brand-violet); vertical-align: middle;">MASTER</span></span>
+                </div>
+                <div style="display: flex; align-items: center; font-size: 0.65rem; color: var(--color-text-muted); font-family: 'JetBrains Mono';">
+                    <span id="sync-status-dot" class="status-badge status-offline"></span>
+                    <span id="sync-status-text">UPLINK_OFFLINE</span>
+                </div>
+            </div>
+
+            <nav style="flex: 1;">
+                <p style="font-size: 0.6rem; color: var(--color-text-muted); font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; margin-left: 10px;">Operations</p>
+                <a href="#" class="rv-nav-link active" data-target="dashboard"><i class="fas fa-home-alt"></i> Dashboard</a>
+                <a href="#" class="rv-nav-link" data-target="teams"><i class="fas fa-users-gear"></i> Personnel</a>
+                <a href="#" class="rv-nav-link" data-target="achievements"><i class="fas fa-medal"></i> Hall of Fame</a>
+                <a href="#" class="rv-nav-link" data-target="announcements"><i class="fas fa-bullhorn"></i> Announcements</a>
+                
+                <div style="margin-top: 50px; padding: 0 10px;">
+                    <p style="font-size: 0.6rem; color: var(--color-text-muted); font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px;">Appearance</p>
+                    <div style="display: flex; align-items: center; justify-content: space-between; background: var(--color-bg); padding: 10px 15px; border-radius: 12px; border: 1px solid var(--color-border);">
+                        <span style="font-size: 0.75rem; font-weight: 600;">Dark Protocol</span>
+                        <div class="eclipse-toggle" id="theme-eclipse">
+                            <div class="toggle-knob"><i class="fas fa-sun"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer" style="padding-top: 30px; border-top: 1px solid var(--color-border);">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 25px;">
+                    <div style="width: 40px; height: 40px; background: var(--color-bg); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--brand-violet); border: 1px solid var(--color-border);" id="avatar-initial">A</div>
+                    <div>
+                        <div style="font-size: 0.85rem; font-weight: 700;" id="display-role">ADMIN</div>
+                        <div style="font-size: 0.7rem; color: var(--color-text-muted);" id="admin-email">master@lrnit.com</div>
+                    </div>
+                </div>
+                <button id="logout-btn" style="width: 100%; text-align: left; padding: 0; background: none; border: none; color: #ef4444; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 0.85rem;"><i class="fas fa-power-off"></i> Terminate</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px;">
+                <div>
+                    <h1 id="page-title" style="font-family: 'Outfit'; font-size: 2.2rem; font-weight: 800; letter-spacing: -0.5px;">Dashboard</h1>
+                    <p style="color: var(--color-text-muted); font-size: 0.95rem;">Realtime organization synchronization active.</p>
+                </div>
+                <button class="btn btn-primary" onclick="window.open('index.html', '_blank')" style="border-radius: 100px; padding: 12px 24px; background: var(--brand-violet); border: none; color: white; font-weight: 700; cursor: pointer;"><i class="fas fa-external-link-alt"></i> External Preview</button>
+            </header>
+
+            <section id="dashboard" class="content-section active">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 50px;">
+                    <div class="rv-stat-card">
+                        <span class="stat-label">System Nodes</span>
+                        <div class="stat-value" id="stat-members">21</div>
+                        <div style="font-size: 0.75rem; color: #10b981; font-weight: 700;">+9 NEWLY_SYNCED</div>
+                    </div>
+                    <div class="rv-stat-card">
+                        <span class="stat-label">Milestones Recorded</span>
+                        <div class="stat-value" id="stat-achievements">8</div>
+                        <div style="font-size: 0.75rem; color: var(--brand-violet); font-weight: 700;">HQ_VERIFIED</div>
+                    </div>
+                    <div class="rv-stat-card">
+                        <span class="stat-label">Live Link Status</span>
+                        <div class="stat-value" id="stat-latency" style="font-size: 2rem; color: #10b981;">ACTIVE</div>
+                        <div style="font-size: 0.75rem; color: var(--color-text-muted);">ZERO_REFRESH_UPLINK</div>
+                    </div>
+                </div>
+
+                <div class="aura-glass" style="padding: 40px; border-radius: 24px; text-align: center;">
+                    <i class="fas fa-tower-broadcast" style="font-size: 3rem; color: var(--brand-violet); margin-bottom: 20px;"></i>
+                    <h3 style="font-weight: 800; margin-bottom: 10px;">Central Intelligence</h3>
+                    <p style="color: var(--color-text-muted); max-width: 500px; margin: 0 auto;">Welcome to the updated Master Portal. Use the personnel tab to manage the new department hierarchy (Event Planning, Tech, Media, Sponsorship, Marketing, HR, and PR).</p>
+                </div>
+            </section>
+
+            <section id="teams" class="content-section" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+                    <h2 style="font-family:'Outfit'; font-weight:800; font-size:1.8rem;">Personnel Management</h2>
+                    <button class="btn btn-primary" style="background: var(--brand-violet); color: white; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; cursor: pointer;" onclick="openModal('teamModal')">Add New Asset</button>
+                </div>
+                <div id="teams-visual-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;"></div>
+            </section>
+
+            <section id="announcements" class="content-section" style="display: none;">
+                <h2 style="font-family:'Outfit'; font-weight:800; font-size:1.8rem; margin-bottom: 30px;">Global System Notices</h2>
+                <div class="rv-stat-card" style="margin-bottom: 30px;">
+                    <h4 style="margin-bottom: 20px;">Scrolling Marquee Text</h4>
+                    <div style="display: flex; gap: 15px;">
+                        <input type="text" id="marquee-text" class="form-input" placeholder="Enter notice text here...">
+                        <button class="btn btn-primary" style="background: var(--brand-violet); color: white; border: none; padding: 0 30px; border-radius: 12px; font-weight: 700; height: 50px;" onclick="updateMarquee()">Update</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Other sections same logic -->
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="teamModal" style="display: none; position: fixed; inset:0; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); z-index: 2000; align-items: center; justify-content: center;">
+        <div style="background: var(--color-surface); width: 100%; max-width: 480px; padding: 40px; border-radius: 24px; border: 1px solid var(--color-border);">
+            <h2 style="font-family:'Outfit'; font-weight:800; margin-bottom: 30px;">Asset Registration</h2>
+            <form id="team-form" style="display: flex; flex-direction: column; gap: 20px;">
+                <input type="hidden" id="team-id">
+                <div>
+                    <label style="font-size: 0.7rem; font-weight: 800; color: var(--color-text-muted); text-transform: uppercase;">Full Name</label>
+                    <input type="text" id="team-name" class="form-input" required>
+                </div>
+                <div>
+                    <label style="font-size: 0.7rem; font-weight: 800; color: var(--color-text-muted); text-transform: uppercase;">Role / Qualification</label>
+                    <input type="text" id="team-role" class="form-input" required>
+                </div>
+                <div>
+                    <label style="font-size: 0.7rem; font-weight: 800; color: var(--color-text-muted); text-transform: uppercase;">Sector</label>
+                    <select id="team-dept" class="form-input">
+                        <option value="Event Planning">Event Planning</option>
+                        <option value="Technical">Technical</option>
+                        <option value="Media">Media</option>
+                        <option value="Sponsorship">Sponsorship</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="HR">HR</option>
+                        <option value="PR">PR</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 15px; margin-top: 15px;">
+                    <button type="button" class="form-input" style="flex: 1;" onclick="closeModal('teamModal')">SCRUB</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1; background: var(--brand-violet); color: white; border: none; border-radius: 12px; font-weight: 700;">BROADCAST</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

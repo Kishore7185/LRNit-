@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teams Directory | LRNit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        .loading-shimmer {
+            background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 12px;
+            height: 250px;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .dynamic-section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .dynamic-section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header" id="navbar">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-icon"><img src="C:/Users/User/.gemini/antigravity/brain/b5568883-b30a-4387-b3ff-cb0db86a80f6/media__1772975475675.png" alt="LRNit Logo"></span>
+                <span class="logo-text">LRNit</span>
+            </a>
+            
+            <nav class="primary-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="achievements.html">Achievements</a></li>
+                    <li><a href="recruit.html">Recruitment</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <a href="recruit.html" class="btn btn-primary">Join Now</a>
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container text-center">
+            <span class="badge fade-in-up">Team Directory</span>
+            <h1 class="page-title fade-in-up delay-1">Meet the <span class="highlight">Force</span></h1>
+            <p class="page-subtitle fade-in-up delay-2" style="margin: 0 auto;">Discover the amazing individuals powering LRNit across all our specialized domains.</p>
+        </div>
+    </section>
+
+    <!-- Dynamic Teams Container -->
+    <div id="dynamic-teams-container">
+        <div class="container" style="padding: 100px 0;">
+            <div class="grid-3">
+                <div class="loading-shimmer"></div>
+                <div class="loading-shimmer"></div>
+                <div class="loading-shimmer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand-logo">
+                        <span class="logo-icon"><img src="C:/Users/User/.gemini/antigravity/brain/b5568883-b30a-4387-b3ff-cb0db86a80f6/media__1772975475675.png" alt="LRNit Logo"></span>
+                        <span class="logo-text">LRNit</span>
+                    </a>
+                    <p>Learn-Build-Lead</p>
+                    <div class="contact-info" style="margin-top: 1rem;">
+                        <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-envelope" style="color: var(--color-primary-600); width: 20px;"></i> <a href="mailto:contact.lrnit@gmail.com" class="footer-link" style="margin-top: 0; display: inline;">contact.lrnit@gmail.com</a></p>
+                        <p><i class="fa-solid fa-phone" style="color: var(--color-primary-600); width: 20px;"></i> <a href="tel:8190022020" class="footer-link" style="margin-top: 0; display: inline;">+91 8190022020</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LRNit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="supabase-config.js"></script>
+    <script src="theme-engine.js"></script>
+    <script src="teams-linkage.js"></script>
+    <script src="fullscreen-engine.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
